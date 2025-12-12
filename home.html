@@ -1,0 +1,64 @@
+{% extends 'base.html' %} {% block content %}
+
+<!-- ===== Hero Section ===== -->
+<div class="container mt-5 text-center">
+    <div class="card shadow-lg p-5 border-0" style="border-radius: 20px; background: linear-gradient(135deg, #007bff, #6610f2); color: white;">
+        <h1 class="fw-bold mb-3 animate__animated animate__fadeInDown">
+            🖼️ Black & White Image Converter
+        </h1>
+        <p class="lead animate__animated animate__fadeInUp" style="font-size: 1.2rem;">
+            Convert any image to a beautiful grayscale version instantly!
+        </p>
+        <hr class="bg-light mx-auto" style="width: 60%;">
+
+        <div class="mt-4">
+            <a href="{% url 'upload_picture' %}" class="btn btn-light btn-lg me-2" style="border-radius: 30px; font-weight: 600;">
+        ⬆ Upload Image
+      </a>
+            <a href="{% url 'gallery' %}" class="btn btn-outline-light btn-lg" style="border-radius: 30px; font-weight: 600;">
+        🖼 View Gallery
+      </a>
+        </div>
+    </div>
+</div>
+
+<!-- ===== Info Section ===== -->
+<div class="container text-center mt-5">
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0" style="border-radius: 20px;">
+                <div class="card-body">
+                    <h5 class="card-title text-primary fw-bold">✨ Instant Conversion</h5>
+                    <p class="card-text text-muted">
+                        Upload your image and let our app instantly create a beautiful black & white version.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0" style="border-radius: 20px;">
+                <div class="card-body">
+                    <h5 class="card-title text-success fw-bold">📦 Saved in Database</h5>
+                    <p class="card-text text-muted">
+                        Both the original and converted images are securely stored for later access.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0" style="border-radius: 20px;">
+                <div class="card-body">
+                    <h5 class="card-title text-danger fw-bold">🚀 Easy Access</h5>
+                    <p class="card-text text-muted">
+                        Access, download, or delete your images anytime directly from the gallery.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- ===== Optional Animations ===== -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" /> {% endblock %}

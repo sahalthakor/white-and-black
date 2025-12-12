@@ -1,0 +1,56 @@
+{% extends 'base.html' %} {% block content %}
+
+<h2 class="text-center text-primary mb-3">Uploaded Images</h2>
+
+<table class="table table-bordered table-striped text-center align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>S.No</th>
+            <th>Title</th>
+            <th>Original</th>
+            <th>BW Image</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for pic in pics %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ pic.title|default:"—" }}</td>
+
+            <td>
+                {% if pic.original %}
+                <img src="{{ pic.original.url }}" class="thumb" alt="original" data-full="{{ pic.original.url }}"> {% else %}
+                <span class="text-muted">No file</span> {% endif %}
+            </td>
+
+            <td>
+                {% if pic.bw_image %}
+                <img src="{{ pic.bw_image.url }}" class="thumb" alt="black & white" data-full="{{ pic.bw_image.url }}"> {% else %}
+                <span class="badge bg-danger">Not Converted</span> {% endif %}
+            </td>
+
+            <td>{{ pic.uploaded_at|date:"d M Y" }}</td>
+
+            <td class="text-nowrap">
+                {% if pic.original %}
+                <a href="{{ pic.original.url }}" download class="btn btn-sm btn-primary">⬇ Original</a> {% endif %} {% if pic.bw_image %}
+                <a href="{{ pic.bw_image.url }}" download class="btn btn-sm btn-dark">⬇ BW</a> {% endif %}
+                <a href="/delete/{{ pic.id }}/" class="btn btn-sm btn-danger" onclick="return confirm('Delete this image?')">🗑 Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" class="text-muted">No images uploaded yet.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="text-center">
+    <a href="/upload/" class="btn btn-success">Upload New Image</a>
+</div>
+
+{% endblock %}

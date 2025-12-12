@@ -1,0 +1,35 @@
+{% extends 'base.html' %} {% block content %}
+
+<div class="card p-4 shadow mx-auto" style="max-width:520px;">
+    <h3 class="text-center text-primary mb-3">Upload an Image</h3>
+
+    <form method="post" enctype="multipart/form-data" onsubmit="showLoader()">
+        {% csrf_token %}
+
+        <label class="form-label">Title (optional)</label>
+        <input type="text" name="title" class="form-control mb-3" placeholder="Enter title">
+
+        <label class="form-label">Choose Image</label>
+        <input type="file" name="original" class="form-control mb-3" accept="image/*" required onchange="previewImage(event)">
+
+        <img id="preview" class="img-fluid rounded d-none mb-3" />
+
+        <button class="btn btn-success w-100">Convert To Black & White</button>
+    </form>
+
+    <div class="loader mt-3" id="loader" style="display:none;"></div>
+</div>
+
+<script>
+    function previewImage(e) {
+        const img = document.getElementById('preview');
+        img.src = URL.createObjectURL(e.target.files[0]);
+        img.classList.remove('d-none');
+    }
+
+    function showLoader() {
+        document.getElementById('loader').style.display = 'block';
+    }
+</script>
+
+{% endblock %}

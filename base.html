@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BW Converter | Sahal</title>
+
+    <!-- ICON -->
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #f0faff, #ffffff);
+            font-family: Poppins, sans-serif;
+        }
+        
+        .navbar {
+            background: #0d6efd;
+        }
+        
+        .nav-link,
+        .navbar-brand {
+            color: white !important;
+            font-weight: 600;
+        }
+        
+        .image-card {
+            transition: .2s;
+            border-radius: 12px;
+        }
+        
+        .image-card:hover {
+            transform: scale(1.04);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .loader {
+            display: none;
+            border: 6px solid #eee;
+            border-top: 6px solid #0d6efd;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            animation: spin .7s linear infinite;
+            margin: auto;
+        }
+        
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        footer {
+            text-align: center;
+            padding: 12px;
+            margin-top: 20px;
+            color: #777;
+            font-size: 14px;
+        }
+        /* Uniform thumbnails */
+        
+        .thumb {
+            width: 140px;
+            height: 140px;
+            object-fit: contain;
+            /* keeps full image visible */
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #fff;
+            cursor: zoom-in;
+        }
+        /* Fullscreen modal viewer */
+        
+        .img-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .85);
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+        
+        .img-modal img {
+            max-width: 92vw;
+            max-height: 92vh;
+            border-radius: 10px;
+        }
+        
+        .img-modal .close {
+            position: absolute;
+            top: 18px;
+            right: 22px;
+            font-size: 32px;
+            color: #fff;
+            cursor: pointer;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg px-4">
+        <a class="navbar-brand" href="/">🖼️ Image BW Converter</a>
+        <div class="ms-auto">
+            <a href="/" class="btn btn-light">Home</a>
+            <a href="/upload/" class="btn btn-warning">Upload</a>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        {% if messages %} {% for message in messages %}
+        <div class="alert alert-success">{{ message }}</div>
+        {% endfor %} {% endif %} {% block content %}{% endblock %}
+    </div>
+
+    <footer>Built by Sahal </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Image viewer modal -->
+    <div id="imgModal" class="img-modal">
+        <span class="close" id="imgModalClose">&times;</span>
+        <img id="imgModalPic" src="" alt="">
+    </div>
+
+    <script>
+        // Click any .thumb to open fullscreen
+        document.addEventListener('click', function(e) {
+            if (e.target.matches('.thumb')) {
+                const modal = document.getElementById('imgModal');
+                const pic = document.getElementById('imgModalPic');
+                pic.src = e.target.getAttribute('data-full') || e.target.src;
+                modal.style.display = 'flex';
+            }
+            if (e.target.id === 'imgModal' || e.target.id === 'imgModalClose') {
+                document.getElementById('imgModal').style.display = 'none';
+            }
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,24 @@
+{% extends 'base.html' %} {% block content %}
+
+<h2 class="text-center text-primary mb-4">Converted Images</h2>
+
+<div class="row">
+    {% for pic in pics %}
+    <div class="col-md-4 mb-4">
+        <div class="card p-2 shadow image-card">
+            <h5 class="text-center">{{ pic.title }}</h5>
+            <small class="text-muted text-center">{{ pic.uploaded_at|date:"d M Y" }}</small>
+
+            <img src="{{ pic.original.url }}" class="img-fluid rounded mb-2"> {% if pic.bw_image %}
+            <img src="{{ pic.bw_image.url }}" class="img-fluid rounded mb-2 border">
+
+            <a download href="{{ pic.bw_image.url }}" class="btn btn-dark w-100">⬇ Download BW Image</a> {% else %}
+            <span class="badge bg-danger">Not Converted</span> {% endif %}
+        </div>
+    </div>
+    {% empty %}
+    <h4 class="text-center text-muted">No images uploaded yet.</h4>
+    {% endfor %}
+</div>
+
+{% endblock %}
